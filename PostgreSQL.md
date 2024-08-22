@@ -19,3 +19,21 @@ WHERE (player_id, event_date) IN (
     GROUP BY player_id
 );
 ```
+
+```SQL
+SELECT activity_date AS day, COUNT(DISTINCT user_id) AS active_users
+FROM Activity
+WHERE activity_date BETWEEN (CAST('2019-07-27' AS date) - INTERVAL '29' day) AND '2019-07-27'
+GROUP BY day
+```
+
+```SQL
+WITH CTE AS (
+    SELECT product_id, MIN(year) AS minyear FROM Sales 
+    GROUP BY product_id 
+)
+
+SELECT s.product_id, s.year AS first_year, s.quantity, s.price 
+FROM Sales s
+INNER JOIN CTE ON cte.product_id = s.product_id  AND s.year = cte.minyear; 
+```
