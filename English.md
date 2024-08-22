@@ -1,1 +1,1 @@
-x<sup>n</sup> = x to the power of n
+x<sup>n</sup> : x to the power of n
