@@ -1,0 +1,1 @@
+x<sup>n</sup> = x to the power of n
