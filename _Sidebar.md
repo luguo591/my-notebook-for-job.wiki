@@ -1,11 +1,9 @@
-[English](https://github.com/luguo591/my-notebook-for-job/wiki/English)\
+[English](https://github.com/luguo591/my-notebook-for-job/wiki/English)
 
 <details>
-<sumary>[LeetCode](https://github.com/luguo591/my-notebook-for-job/wiki/Leetcode)</sumary>\
+<summary><a href="https://github.com/luguo591/my-notebook-for-job/wiki/Leetcode">LeetCode</a></summary>
 <ul>
-     <li>[592](https://github.com/luguo591/my-notebook-for-job/wiki/592)\</li>
-     <li>2</li>
-     <li>3</li>
+     <li><a href="https://github.com/luguo591/my-notebook-for-job/wiki/592">592</a></li>
  </ul>
 </details>
 
