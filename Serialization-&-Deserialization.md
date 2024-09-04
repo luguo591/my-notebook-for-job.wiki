@@ -48,3 +48,35 @@ buf.write((byte) data.intValue());
 | ((buf.read() & 0xFF) << 8)
 | (buf.read() & 0xFF)
 ```
+
+# Float
+```java
+int in = (Float.floatToIntBits((Float) fo));
+if (in >= 0) {
+    buf[forwardPosition++] = (byte) (in >>> 24 ^ 0x80);
+    buf[forwardPosition++] = (byte) (in >>> 16);
+    buf[forwardPosition++] = (byte) (in >>> 8);
+    buf[forwardPosition++] = (byte) in;
+} else {
+    buf[forwardPosition++] = (byte) (~ in >>> 24);
+    buf[forwardPosition++] = (byte) (~ in >>> 16);
+    buf[forwardPosition++] = (byte) (~ in >>> 8);
+    buf[forwardPosition++] = (byte) ~ in;
+}
+```
+
+```java
+int i = 0;
+if ((buf[forwardPosition] & 0xFF) >= 0x80) {
+    i = (((buf[forwardPosition++] & 0xFF ^ 0x80) << 24)
+        | ((buf[forwardPosition++] & 0xFF) << 16)
+        | ((buf[forwardPosition++] & 0xFF) << 8)
+        | buf[forwardPosition++] & 0xFF);
+} else {
+    i = (((~buf[forwardPosition++] & 0xFF) << 24)
+        | ((~buf[forwardPosition++] & 0xFF) << 16)
+        | ((~buf[forwardPosition++] & 0xFF) << 8)
+        | ~buf[forwardPosition++] & 0xFF);
+}
+return Float.intBitsToFloat(i);
+```
