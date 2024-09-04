@@ -50,6 +50,12 @@ buf.write((byte) data.intValue());
 ```
 
 # Float
+IEEE 754
+
+![image](https://github.com/user-attachments/assets/b3044450-25ae-4a25-bfaa-1e236086bccd)
+
+![image](https://github.com/user-attachments/assets/21b4beb1-2708-4e81-bf8c-acb079f6b3c9)
+
 ```java
 int in = (Float.floatToIntBits((Float) fo));
 if (in >= 0) {
